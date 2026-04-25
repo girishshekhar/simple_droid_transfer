@@ -10,8 +10,8 @@
   --accent-hover: #5a9fff;
   --danger: #ff4d4d;
   --success: #3dbc6e;
-  --cell-w: 160px;
-  --cell-h: 140px;
+  --cell-w: 192px;
+  --cell-h: 180px;
   --gap: 8px;
 }
 
@@ -100,12 +100,12 @@ label { font-size: 12px; color: var(--muted); }
 .file-cell:hover { border-color: var(--accent); }
 .file-cell.selected { border-color: var(--accent); background: #1a2d4a; }
 .file-cell.is-dir { border-style: dashed; }
-.cell-thumb { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #111; }
+.cell-thumb { width: 100%; height: 136px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #111; }
 .cell-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.cell-thumb .icon-large { font-size: 40px; opacity: 0.4; }
-.cell-info { padding: 4px 6px; }
-.cell-name { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
-.cell-meta { font-size: 10px; color: var(--muted); }
+.cell-thumb .icon-large { font-size: 48px; opacity: 0.4; }
+.cell-info { padding: 6px 8px; }
+.cell-name { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); line-height: 1.3; }
+.cell-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 .cell-check { position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; }
 .cell-check input { width: 14px; height: 14px; cursor: pointer; }
 .grid-empty { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted); }

@@ -1,7 +1,7 @@
 import { thumbnailUrl } from '../api.js'
 
-const CELL_W = 168  // 160 + 8 gap
-const CELL_H = 148  // 140 + 8 gap
+const CELL_W = 200  // 192 + 8 gap
+const CELL_H = 188  // 180 + 8 gap
 const OVERSCAN = 2  // extra rows to render above/below viewport
 
 const IMAGE_EXTS = new Set(['jpg','jpeg','heic','heif','png','gif','webp','bmp','raw','dng'])
@@ -37,11 +37,13 @@ export class FileGrid {
     this.observer = null
     this._scrollEl = null
     this._vpEl = null
+    this._lastSelectedIdx = null
   }
 
   setItems(items) {
     this.items = items
     this.selected = new Set()
+    this._lastSelectedIdx = null
     this.onSelectionChange(this.selected)
     this._render()
   }
@@ -58,6 +60,7 @@ export class FileGrid {
 
   clearSelection() {
     this.selected.clear()
+    this._lastSelectedIdx = null
     this.onSelectionChange(this.selected)
     this._refreshSelection()
   }
@@ -126,8 +129,8 @@ export class FileGrid {
       rowEl.dataset.row = r
       rowEl.style.top = (r * CELL_H + 4) + 'px'
 
-      for (const item of rowItems) {
-        rowEl.appendChild(this._makeCell(item))
+      for (let i = 0; i < rowItems.length; i++) {
+        rowEl.appendChild(this._makeCell(rowItems[i], startIdx + i))
       }
 
       this._vpEl.appendChild(rowEl)
@@ -135,7 +138,7 @@ export class FileGrid {
     }
   }
 
-  _makeCell(item) {
+  _makeCell(item, idx) {
     const cell = document.createElement('div')
     cell.className = 'file-cell' + (item.isDir ? ' is-dir' : '') + (this.selected.has(item.path) ? ' selected' : '')
     cell.dataset.path = item.path
@@ -186,10 +189,13 @@ export class FileGrid {
       if (e.target.tagName === 'INPUT') return
       if (item.isDir) {
         this.onDirOpen?.(item.path)
+      } else if (e.shiftKey && this._lastSelectedIdx !== null) {
+        this._shiftSelect(idx)
       } else {
         this._toggleItem(item.path, !this.selected.has(item.path), cell)
         const cb = cell.querySelector('input[type=checkbox]')
         if (cb) cb.checked = this.selected.has(item.path)
+        this._lastSelectedIdx = idx
       }
     })
 
@@ -201,6 +207,18 @@ export class FileGrid {
     else this.selected.delete(path)
     cellEl.classList.toggle('selected', selected)
     this.onSelectionChange(this.selected)
+  }
+
+  _shiftSelect(toIdx) {
+    const from = Math.min(this._lastSelectedIdx, toIdx)
+    const to = Math.max(this._lastSelectedIdx, toIdx)
+    for (let i = from; i <= to; i++) {
+      const it = this.items[i]
+      if (it && !it.isDir) this.selected.add(it.path)
+    }
+    this._lastSelectedIdx = toIdx
+    this.onSelectionChange(this.selected)
+    this._refreshSelection()
   }
 
   _refreshSelection() {
