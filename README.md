@@ -47,7 +47,7 @@ For wireless ADB (Android 11+):
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-user/simple_droid_transfer.git
+git clone https://github.com/girishshekhar/simple_droid_transfer.git
 cd simple_droid_transfer
 
 # Install dependencies
